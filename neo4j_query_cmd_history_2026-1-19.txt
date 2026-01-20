@@ -1,0 +1,485 @@
+MATCH (n) RETURN n LIMIT 25;
+
+MATCH p=()-[]->() RETURN p LIMIT 25;
+
+MATCH p=()-[]->() RETURN p LIMIT 25;
+
+MATCH p=()-[]->() RETURN p LIMIT 25;
+
+MATCH p=()-[]->() RETURN p LIMIT 25;
+
+MATCH (n) RETURN n LIMIT 25;
+
+MATCH p=()-[]->() RETURN p LIMIT 25;
+
+MATCH p=()-[:WATCHED]->() RETURN p LIMIT 25;
+
+MATCH p=()-[:IN_GENRE]->() RETURN p LIMIT 25;
+
+MATCH p=()-[:DIRECTED]->() RETURN p LIMIT 25;
+
+MATCH p=()-[:ACTED_IN]->() RETURN p LIMIT 25;
+
+MATCH (n) RETURN n LIMIT 25;
+
+MATCH (n:User) RETURN n LIMIT 25;
+
+MATCH (n:Series) RETURN n LIMIT 25;
+
+MATCH (n:Movie) RETURN n LIMIT 25;
+
+MATCH (n:Genre) RETURN n LIMIT 25;
+
+MATCH (n:Director) RETURN n LIMIT 25;
+
+MATCH (n:Actor) RETURN n LIMIT 25;
+
+CREATE CONSTRAINT user_id_unique IF NOT EXISTS
+FOR (u:User)
+REQUIRE u.id IS UNIQUE;
+
+CREATE CONSTRAINT movie_id_unique IF NOT EXISTS
+FOR (m:Movie)
+REQUIRE m.id IS UNIQUE;
+
+CREATE CONSTRAINT series_id_unique IF NOT EXISTS
+FOR (s:Series)
+REQUIRE s.id IS UNIQUE;
+
+CREATE CONSTRAINT genre_name_unique IF NOT EXISTS
+FOR (g:Genre)
+REQUIRE g.name IS UNIQUE;
+
+CREATE CONSTRAINT actor_id_unique IF NOT EXISTS
+FOR (a:Actor)
+REQUIRE a.id IS UNIQUE;
+
+CREATE CONSTRAINT director_id_unique IF NOT EXISTS
+FOR (d:Director)
+REQUIRE d.id IS UNIQUE;
+
+UNWIND range(1,10) AS i
+MERGE (u:User {id: i})
+SET u.name = 'User ' + toString(i);
+
+UNWIND ['Action','Drama','Comedy','Sci-Fi','Horror'] AS g
+MERGE (:Genre {name: g});
+
+MERGE (:Movie {id: 1, title: 'Inception'});
+MERGE (:Movie {id: 2, title: 'The Matrix'});
+MERGE (:Movie {id: 3, title: 'Interstellar'});
+MERGE (:Movie {id: 4, title: 'Gladiator'});
+MERGE (:Movie {id: 5, title: 'The Dark Knight'});
+
+
+MERGE (:Series {id: 101, title: 'Breaking Bad'});
+MERGE (:Series {id: 102, title: 'Stranger Things'});
+MERGE (:Series {id: 103, title: 'The Office'});
+MERGE (:Series {id: 104, title: 'Game of Thrones'});
+MERGE (:Series {id: 105, title: 'The Mandalorian'});
+
+MERGE (a:Actor {id: 1})
+SET a.name = 'Leonardo DiCaprio';
+
+MERGE (a:Actor {id: 2})
+SET a.name = 'Keanu Reeves';
+
+MERGE (a:Actor {id: 3})
+SET a.name = 'Bryan Cranston';
+
+MERGE (a:Actor {id: 4})
+SET a.name = 'Pedro Pascal';
+
+MERGE (d:Director {id: 1})
+SET d.name = 'Christopher Nolan';
+
+MERGE (d:Director {id: 2})
+SET d.name = 'Lana Wachowski';
+
+MERGE (d:Director {id: 3})
+SET d.name = 'Vince Gilligan';
+
+
+MATCH (a:Actor {name:'Leonardo DiCaprio'}),(m:Movie {title:'Inception'})
+CREATE (a)-[:ACTED_IN]->(m);
+
+MATCH (a:Actor {name:'Keanu Reeves'}),(m:Movie {title:'The Matrix'})
+CREATE (a)-[:ACTED_IN]->(m);
+
+MATCH (a:Actor {name:'Bryan Cranston'}),(s:Series {title:'Breaking Bad'})
+CREATE (a)-[:ACTED_IN]->(s);
+
+MATCH (a:Actor {name:'Pedro Pascal'}),(s:Series {title:'The Mandalorian'})
+CREATE (a)-[:ACTED_IN]->(s);
+
+MATCH (d:Director {name:'Christopher Nolan'}),(m:Movie {title:'Inception'})
+CREATE (d)-[:DIRECTED]->(m);
+
+MATCH (d:Director {name:'Lana Wachowski'}),(m:Movie {title:'The Matrix'})
+CREATE (d)-[:DIRECTED]->(m);
+
+MATCH (d:Director {name:'Vince Gilligan'}),(s:Series {title:'Breaking Bad'})
+CREATE (d)-[:DIRECTED]->(s);
+
+MATCH (m:Movie {title:'Inception'}),(g:Genre {name:'Sci-Fi'})
+CREATE (m)-[:IN_GENRE]->(g);
+
+MATCH (m:Movie {title:'Gladiator'}),(g:Genre {name:'Action'})
+CREATE (m)-[:IN_GENRE]->(g);
+
+MATCH (s:Series {title:'Breaking Bad'}),(g:Genre {name:'Drama'})
+CREATE (s)-[:IN_GENRE]->(g);
+
+MATCH (s:Series {title:'The Office'}),(g:Genre {name:'Comedy'})
+CREATE (s)-[:IN_GENRE]->(g);
+
+MATCH (u:User {id:1}),(m:Movie {title:'Inception'})
+CREATE (u)-[:WATCHED {rating: 5}]->(m);
+
+MATCH (u:User {id:2}),(m:Movie {title:'The Matrix'})
+CREATE (u)-[:WATCHED {rating: 4}]->(m);
+
+MATCH (u:User {id:3}),(s:Series {title:'Breaking Bad'})
+CREATE (u)-[:WATCHED {rating: 5}]->(s);
+
+MATCH (u:User {id:4}),(s:Series {title:'The Office'})
+CREATE (u)-[:WATCHED {rating: 3}]->(s);
+
+MATCH (u:User {id:5}),(s:Series {title:'Game of Thrones'})
+CREATE (u)-[:WATCHED {rating: 4}]->(s);
+
+CREATE CONSTRAINT user_id_unique IF NOT EXISTS
+FOR (u:User)
+REQUIRE u.id IS UNIQUE;
+
+CREATE CONSTRAINT movie_id_unique IF NOT EXISTS
+FOR (m:Movie)
+REQUIRE m.id IS UNIQUE;
+
+CREATE CONSTRAINT series_id_unique IF NOT EXISTS
+FOR (s:Series)
+REQUIRE s.id IS UNIQUE;
+
+CREATE CONSTRAINT genre_name_unique IF NOT EXISTS
+FOR (g:Genre)
+REQUIRE g.name IS UNIQUE;
+
+CREATE CONSTRAINT actor_id_unique IF NOT EXISTS
+FOR (a:Actor)
+REQUIRE a.id IS UNIQUE;
+
+CREATE CONSTRAINT director_id_unique IF NOT EXISTS
+FOR (d:Director)
+REQUIRE d.id IS UNIQUE;
+
+UNWIND range(1,10) AS i
+MERGE (u:User {id: i})
+SET u.name = 'User ' + toString(i);
+
+UNWIND ['Action','Drama','Comedy','Sci-Fi','Horror'] AS g
+MERGE (:Genre {name: g});
+
+MERGE (:Movie {id: 1, title: 'Inception'});
+MERGE (:Movie {id: 2, title: 'The Matrix'});
+MERGE (:Movie {id: 3, title: 'Interstellar'});
+MERGE (:Movie {id: 4, title: 'Gladiator'});
+MERGE (:Movie {id: 5, title: 'The Dark Knight'});
+
+
+MERGE (:Series {id: 101, title: 'Breaking Bad'});
+MERGE (:Series {id: 102, title: 'Stranger Things'});
+MERGE (:Series {id: 103, title: 'The Office'});
+MERGE (:Series {id: 104, title: 'Game of Thrones'});
+MERGE (:Series {id: 105, title: 'The Mandalorian'});
+
+MERGE (a:Actor {id: 1})
+SET a.name = 'Leonardo DiCaprio';
+
+MERGE (a:Actor {id: 2})
+SET a.name = 'Keanu Reeves';
+
+MERGE (a:Actor {id: 3})
+SET a.name = 'Bryan Cranston';
+
+MERGE (a:Actor {id: 4})
+SET a.name = 'Pedro Pascal';
+
+MERGE (d:Director {id: 1})
+SET d.name = 'Christopher Nolan';
+
+MERGE (d:Director {id: 2})
+SET d.name = 'Lana Wachowski';
+
+MERGE (d:Director {id: 3})
+SET d.name = 'Vince Gilligan';
+
+
+MATCH (a:Actor {name:'Leonardo DiCaprio'}),(m:Movie {title:'Inception'})
+CREATE (a)-[:ACTED_IN]->(m);
+
+MATCH (a:Actor {name:'Keanu Reeves'}),(m:Movie {title:'The Matrix'})
+CREATE (a)-[:ACTED_IN]->(m);
+
+MATCH (a:Actor {name:'Bryan Cranston'}),(s:Series {title:'Breaking Bad'})
+CREATE (a)-[:ACTED_IN]->(s);
+
+MATCH (a:Actor {name:'Pedro Pascal'}),(s:Series {title:'The Mandalorian'})
+CREATE (a)-[:ACTED_IN]->(s);
+
+CREATE CONSTRAINT user_id_unique IF NOT EXISTS
+FOR (u:User)
+REQUIRE u.id IS UNIQUE;
+
+CREATE CONSTRAINT movie_id_unique IF NOT EXISTS
+FOR (m:Movie)
+REQUIRE m.id IS UNIQUE;
+
+CREATE CONSTRAINT series_id_unique IF NOT EXISTS
+FOR (s:Series)
+REQUIRE s.id IS UNIQUE;
+
+CREATE CONSTRAINT genre_name_unique IF NOT EXISTS
+FOR (g:Genre)
+REQUIRE g.name IS UNIQUE;
+
+CREATE CONSTRAINT actor_id_unique IF NOT EXISTS
+FOR (a:Actor)
+REQUIRE a.id IS UNIQUE;
+
+CREATE CONSTRAINT director_id_unique IF NOT EXISTS
+FOR (d:Director)
+REQUIRE d.id IS UNIQUE;
+
+UNWIND range(1,10) AS i
+MERGE (u:User {id: i})
+SET u.name = 'User ' + toString(i);
+
+UNWIND ['Action','Drama','Comedy','Sci-Fi','Horror'] AS g
+MERGE (:Genre {name: g});
+
+MERGE (:Movie {id: 1, title: 'Inception'});
+MERGE (:Movie {id: 2, title: 'The Matrix'});
+MERGE (:Movie {id: 3, title: 'Interstellar'});
+MERGE (:Movie {id: 4, title: 'Gladiator'});
+MERGE (:Movie {id: 5, title: 'The Dark Knight'});
+
+
+MERGE (:Series {id: 101, title: 'Breaking Bad'});
+MERGE (:Series {id: 102, title: 'Stranger Things'});
+MERGE (:Series {id: 103, title: 'The Office'});
+MERGE (:Series {id: 104, title: 'Game of Thrones'});
+MERGE (:Series {id: 105, title: 'The Mandalorian'});
+
+MERGE (a:Actor {id: 1})
+SET a.name = 'Leonardo DiCaprio';
+
+MERGE (a:Actor {id: 2})
+SET a.name = 'Keanu Reeves';
+
+MERGE (a:Actor {id: 3})
+SET a.name = 'Bryan Cranston';
+
+MERGE (a:Actor {id: 4})
+SET a.name = 'Pedro Pascal';
+
+MERGE (d:Director {id: 1})
+SET d.name = 'Christopher Nolan';
+
+MERGE (d:Director {id: 2})
+SET d.name = 'Lana Wachowski';
+
+MERGE (d:Director {id: 3})
+SET d.name = 'Vince Gilligan';
+
+CREATE CONSTRAINT user_id_unique IF NOT EXISTS
+FOR (u:User)
+REQUIRE u.id IS UNIQUE;
+
+CREATE CONSTRAINT movie_id_unique IF NOT EXISTS
+FOR (m:Movie)
+REQUIRE m.id IS UNIQUE;
+
+CREATE CONSTRAINT series_id_unique IF NOT EXISTS
+FOR (s:Series)
+REQUIRE s.id IS UNIQUE;
+
+CREATE CONSTRAINT genre_name_unique IF NOT EXISTS
+FOR (g:Genre)
+REQUIRE g.name IS UNIQUE;
+
+CREATE CONSTRAINT actor_id_unique IF NOT EXISTS
+FOR (a:Actor)
+REQUIRE a.id IS UNIQUE;
+
+CREATE CONSTRAINT director_id_unique IF NOT EXISTS
+FOR (d:Director)
+REQUIRE d.id IS UNIQUE;
+
+UNWIND range(1,10) AS i
+MERGE (u:User {id: i})
+SET u.name = 'User ' + toString(i);
+
+UNWIND ['Action','Drama','Comedy','Sci-Fi','Horror'] AS g
+MERGE (:Genre {name: g});
+
+MERGE (:Movie {id: 1, title: 'Inception'});
+MERGE (:Movie {id: 2, title: 'The Matrix'});
+MERGE (:Movie {id: 3, title: 'Interstellar'});
+MERGE (:Movie {id: 4, title: 'Gladiator'});
+MERGE (:Movie {id: 5, title: 'The Dark Knight'});
+
+
+MERGE (:Series {id: 101, title: 'Breaking Bad'});
+MERGE (:Series {id: 102, title: 'Stranger Things'});
+MERGE (:Series {id: 103, title: 'The Office'});
+MERGE (:Series {id: 104, title: 'Game of Thrones'});
+MERGE (:Series {id: 105, title: 'The Mandalorian'});
+
+MERGE (a:Actor {id: 1})
+SET a.name = 'Leonardo DiCaprio';
+
+MERGE (a:Actor {id: 2})
+SET a.name = 'Keanu Reeves';
+
+MERGE (a:Actor {id: 3})
+SET a.name = 'Bryan Cranston';
+
+MERGE (a:Actor {id: 4})
+SET a.name = 'Pedro Pascal';
+
+CREATE CONSTRAINT user_id_unique IF NOT EXISTS
+FOR (u:User)
+REQUIRE u.id IS UNIQUE;
+
+CREATE CONSTRAINT movie_id_unique IF NOT EXISTS
+FOR (m:Movie)
+REQUIRE m.id IS UNIQUE;
+
+CREATE CONSTRAINT series_id_unique IF NOT EXISTS
+FOR (s:Series)
+REQUIRE s.id IS UNIQUE;
+
+CREATE CONSTRAINT genre_name_unique IF NOT EXISTS
+FOR (g:Genre)
+REQUIRE g.name IS UNIQUE;
+
+CREATE CONSTRAINT actor_id_unique IF NOT EXISTS
+FOR (a:Actor)
+REQUIRE a.id IS UNIQUE;
+
+CREATE CONSTRAINT director_id_unique IF NOT EXISTS
+FOR (d:Director)
+REQUIRE d.id IS UNIQUE;
+
+UNWIND range(1,10) AS i
+MERGE (u:User {id: i})
+SET u.name = 'User ' + toString(i);
+
+UNWIND ['Action','Drama','Comedy','Sci-Fi','Horror'] AS g
+MERGE (:Genre {name: g});
+
+MERGE (:Movie {id: 1, title: 'Inception'});
+MERGE (:Movie {id: 2, title: 'The Matrix'});
+MERGE (:Movie {id: 3, title: 'Interstellar'});
+MERGE (:Movie {id: 4, title: 'Gladiator'});
+MERGE (:Movie {id: 5, title: 'The Dark Knight'});
+
+
+MERGE (:Series {id: 101, title: 'Breaking Bad'});
+MERGE (:Series {id: 102, title: 'Stranger Things'});
+MERGE (:Series {id: 103, title: 'The Office'});
+MERGE (:Series {id: 104, title: 'Game of Thrones'});
+MERGE (:Series {id: 105, title: 'The Mandalorian'});
+
+CREATE CONSTRAINT user_id_unique IF NOT EXISTS
+FOR (u:User)
+REQUIRE u.id IS UNIQUE;
+
+CREATE CONSTRAINT movie_id_unique IF NOT EXISTS
+FOR (m:Movie)
+REQUIRE m.id IS UNIQUE;
+
+CREATE CONSTRAINT series_id_unique IF NOT EXISTS
+FOR (s:Series)
+REQUIRE s.id IS UNIQUE;
+
+CREATE CONSTRAINT genre_name_unique IF NOT EXISTS
+FOR (g:Genre)
+REQUIRE g.name IS UNIQUE;
+
+CREATE CONSTRAINT actor_id_unique IF NOT EXISTS
+FOR (a:Actor)
+REQUIRE a.id IS UNIQUE;
+
+CREATE CONSTRAINT director_id_unique IF NOT EXISTS
+FOR (d:Director)
+REQUIRE d.id IS UNIQUE;
+
+UNWIND range(1,10) AS i
+MERGE (u:User {id: i})
+SET u.name = 'User ' + toString(i);
+
+
+
+
+
+UNWIND ['Action','Drama','Comedy','Sci-Fi','Horror'] AS g
+CREATE (:Genre {name: g});
+
+CREATE
+(:Movie {id: 1, title: 'Inception'}),
+(:Movie {id: 2, title: 'The Matrix'}),
+(:Movie {id: 3, title: 'Interstellar'}),
+(:Movie {id: 4, title: 'Gladiator'}),
+(:Movie {id: 5, title: 'The Dark Knight'});
+
+CREATE CONSTRAINT user_id_unique IF NOT EXISTS
+FOR (u:User)
+REQUIRE u.id IS UNIQUE;
+
+CREATE CONSTRAINT movie_id_unique IF NOT EXISTS
+FOR (m:Movie)
+REQUIRE m.id IS UNIQUE;
+
+CREATE CONSTRAINT series_id_unique IF NOT EXISTS
+FOR (s:Series)
+REQUIRE s.id IS UNIQUE;
+
+CREATE CONSTRAINT genre_name_unique IF NOT EXISTS
+FOR (g:Genre)
+REQUIRE g.name IS UNIQUE;
+
+CREATE CONSTRAINT actor_id_unique IF NOT EXISTS
+FOR (a:Actor)
+REQUIRE a.id IS UNIQUE;
+
+CREATE CONSTRAINT director_id_unique IF NOT EXISTS
+FOR (d:Director)
+REQUIRE d.id IS UNIQUE;
+
+UNWIND range(1,10) AS i
+CREATE (:User {id: i, name: 'User ' + i});
+
+CREATE CONSTRAINT user_id_unique IF NOT EXISTS
+FOR (u:User)
+REQUIRE u.id IS UNIQUE;
+
+CREATE CONSTRAINT movie_id_unique IF NOT EXISTS
+FOR (m:Movie)
+REQUIRE m.id IS UNIQUE;
+
+CREATE CONSTRAINT series_id_unique IF NOT EXISTS
+FOR (s:Series)
+REQUIRE s.id IS UNIQUE;
+
+CREATE CONSTRAINT genre_name_unique IF NOT EXISTS
+FOR (g:Genre)
+REQUIRE g.name IS UNIQUE;
+
+CREATE CONSTRAINT actor_id_unique IF NOT EXISTS
+FOR (a:Actor)
+REQUIRE a.id IS UNIQUE;
+
+CREATE CONSTRAINT director_id_unique IF NOT EXISTS
+FOR (d:Director)
+REQUIRE d.id IS UNIQUE;
